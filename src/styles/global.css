@@ -805,6 +805,27 @@ button,input,textarea{font:inherit}button{color:inherit}.eyebrow{text-transform:
   mix-blend-mode:screen;
   animation:realFireSmoke 3.4s .4s ease-out forwards;
 }
+.real-flame-walker{
+  position:absolute;
+  z-index:8;
+  left:50%;
+  bottom:-15%;
+  width:min(46vw,520px);
+  height:112%;
+  display:grid;
+  place-items:end center;
+  pointer-events:none;
+  opacity:0;
+  filter:saturate(1.08) contrast(1.05) drop-shadow(0 0 28px rgba(198,117,255,.48));
+  animation:realFlameWalker 3.85s .08s cubic-bezier(.16,.7,.2,1) forwards;
+}
+.real-flame-walker img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center bottom;
+}
 .real-fire-core{
   position:absolute;
   z-index:10;
@@ -937,6 +958,13 @@ button,input,textarea{font:inherit}button{color:inherit}.eyebrow{text-transform:
   28%{opacity:.2}
   100%{opacity:.46;transform:translate(-47%,-22%) scale(1.12)}
 }
+@keyframes realFlameWalker{
+  0%{opacity:0;transform:translateX(-50%) translateY(16%) scale(.68);filter:blur(3px) saturate(1.05) drop-shadow(0 0 8px rgba(178,95,247,.25))}
+  13%{opacity:1}
+  46%{opacity:1;transform:translateX(-50%) translateY(2%) scale(.78);filter:blur(.2px) saturate(1.12) drop-shadow(0 0 28px rgba(210,142,255,.54))}
+  72%{opacity:.92;transform:translateX(-50%) translateY(-9%) scale(.98);filter:blur(.6px) saturate(1.18) drop-shadow(0 0 38px rgba(191,108,255,.62))}
+  100%{opacity:0;transform:translateX(-50%) translateY(-23%) scale(1.42);filter:blur(5px) brightness(1.22) saturate(1.26) drop-shadow(0 0 54px rgba(232,194,255,.78))}
+}
 @keyframes realFireCore{
   0%{opacity:0;transform:translateX(-50%) scaleY(.35) scaleX(.72)}
   22%{opacity:.74}
@@ -965,6 +993,7 @@ button,input,textarea{font:inherit}button{color:inherit}.eyebrow{text-transform:
 
 /* INITIATE SILHOUETTE — briefly walks into the cleansing flame */
 .flame-initiate{
+  display:none;
   position:absolute;
   /* Keep the person readable in front of the fire sheets. */
   z-index:12;
@@ -1075,15 +1104,17 @@ button,input,textarea{font:inherit}button{color:inherit}.eyebrow{text-transform:
   backdrop-filter:blur(.25px);
 }
 @media(max-width:600px){
+  .real-flame-walker{width:min(76vw,430px);height:105%;bottom:-9%;}
   .flame-initiate{
     width:min(31vw,180px);
     bottom:-5%;
   }
 }
 @media(prefers-reduced-motion:reduce){
-  .flame-initiate,.initiate-hair,.initiate-left-arm,.initiate-right-arm,.initiate-body,.initiate-rim{
+  .real-flame-walker,.flame-initiate,.initiate-hair,.initiate-left-arm,.initiate-right-arm,.initiate-body,.initiate-rim{
     animation:none!important;
   }
+  .real-flame-walker{opacity:.92;transform:translateX(-50%) scale(.78)}
   .flame-initiate{opacity:.62;transform:translateX(-50%) scale(.72)}
 }
 
