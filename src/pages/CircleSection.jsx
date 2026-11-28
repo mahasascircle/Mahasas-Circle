@@ -242,22 +242,12 @@ function FeaturePage({ data, navigate }) {
           position:relative;
           overflow:hidden;
           margin:18px 0;
-          padding:28px;
-          border:1px solid rgba(225,181,110,.46);
-          border-radius:24px;
-          background:
-            linear-gradient(90deg,rgba(6,2,12,.95),rgba(17,6,29,.72) 52%,rgba(8,3,15,.88)),
-            url('/assets/sanctuary-cinematic.png') center 73%/cover no-repeat;
-          box-shadow:0 26px 70px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,238,204,.1);
+          padding:24px 0 10px;
+          background:radial-gradient(circle at 50% 35%,rgba(164,78,221,.16),transparent 62%);
         }
 
         .hecate-portal-band::before {
-          content:"";
-          position:absolute;
-          inset:12px;
-          border:1px solid rgba(196,128,235,.32);
-          border-radius:17px;
-          pointer-events:none;
+          display:none;
         }
 
         .hecate-band-heading,
