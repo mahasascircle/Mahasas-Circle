@@ -62,6 +62,35 @@ const featurePages = {
       kicker: 'Founding Artisan',
       body: 'Handmade ritual tools, candles, oils, wands, staffs, besoms, altar pieces, and one-of-a-kind work created with intention.'
     },
+    products: [
+      {
+        key: 'moonwake',
+        symbol: '☾',
+        type: 'One-of-a-kind wand',
+        name: 'Moonwake Labradorite Moonstone Wand',
+        description: 'A luminous hand-finished wand for moon work, intuition, and quiet transformation.',
+        price: '$295.00',
+        href: 'https://www.likethemooncraft.com/moonwake-labradorite-moonstone-wand'
+      },
+      {
+        key: 'crown',
+        symbol: '✦',
+        type: 'Belial-inspired wand',
+        name: 'Crown of the Unbound',
+        description: 'A branching crystal wand made for breaking self-imposed limits and reclaiming your path.',
+        price: '$177.77',
+        href: 'https://www.likethemooncraft.com'
+      },
+      {
+        key: 'blood-moon',
+        symbol: '♢',
+        type: 'Aphrodite candle',
+        name: 'Blood Moon Obsession',
+        description: 'A rose-and-vanilla devotional candle for love, beauty, desire, and wholehearted devotion.',
+        price: '$50.55',
+        href: 'https://www.likethemooncraft.com'
+      }
+    ],
     cards: [
       ['Ritual Tools', 'Wands, staffs, besoms, altar tools, handcrafted ritual pieces, and devotional work.'],
       ['Candles & Oils', 'Small-batch candles, ritual oils, anointing blends, and intention-focused creations.'],
@@ -297,6 +326,174 @@ function FeaturePage({ data, navigate }) {
           box-shadow:none;
         }
 
+        .artisan-founder-row {
+          display:flex;
+          align-items:flex-end;
+          justify-content:space-between;
+          gap:24px;
+        }
+
+        .artisan-founder-copy { max-width:760px; }
+
+        .artisan-link,
+        .artisan-product-link {
+          display:inline-flex;
+          align-items:center;
+          justify-content:center;
+          flex:0 0 auto;
+          border:1px solid rgba(239,200,121,.58);
+          border-radius:999px;
+          padding:10px 16px;
+          color:#fff1cf;
+          background:rgba(103,49,135,.28);
+          text-decoration:none;
+          font-size:12px;
+          letter-spacing:.03em;
+          transition:transform .2s ease,background .2s ease,border-color .2s ease;
+        }
+
+        .artisan-link:hover,
+        .artisan-product-link:hover {
+          transform:translateY(-2px);
+          border-color:#f4cf8c;
+          background:rgba(137,68,173,.42);
+        }
+
+        .artisan-showcase {
+          margin:24px 0 18px;
+          padding:28px 0 10px;
+          background:radial-gradient(circle at 50% 22%,rgba(157,72,211,.18),transparent 62%);
+        }
+
+        .artisan-showcase-heading { max-width:680px; }
+        .artisan-showcase-heading h2 {
+          margin:0;
+          color:#fff3df;
+          font:400 clamp(30px,4vw,46px)/1.08 Georgia,serif;
+        }
+        .artisan-showcase-heading p:last-child {
+          margin:12px 0 0;
+          color:#d8c9df;
+          line-height:1.65;
+        }
+
+        .artisan-product-grid {
+          display:grid;
+          grid-template-columns:repeat(3,minmax(0,1fr));
+          gap:14px;
+          margin-top:22px;
+        }
+
+        .artisan-product-card {
+          overflow:hidden;
+          border:1px solid rgba(223,172,255,.24);
+          border-radius:20px;
+          background:linear-gradient(145deg,rgba(20,9,31,.94),rgba(6,3,12,.9));
+          box-shadow:0 20px 50px rgba(0,0,0,.24);
+          transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+        }
+
+        .artisan-product-card:hover {
+          transform:translateY(-4px);
+          border-color:rgba(244,208,143,.72);
+          box-shadow:0 24px 60px rgba(81,31,111,.32);
+        }
+
+        .artisan-product-media {
+          position:relative;
+          display:flex;
+          min-height:164px;
+          align-items:flex-end;
+          justify-content:space-between;
+          padding:16px;
+          isolation:isolate;
+          background:
+            linear-gradient(180deg,rgba(12,4,20,.06),rgba(7,2,13,.92)),
+            url('/assets/sanctuary-cinematic.png') center 48%/cover no-repeat;
+        }
+
+        .artisan-product-media::after {
+          content:"";
+          position:absolute;
+          inset:0;
+          z-index:-1;
+          background:radial-gradient(circle at 50% 25%,rgba(194,127,240,.34),transparent 42%);
+        }
+
+        .artisan-product-media--crown { background-position:58% 55%; }
+        .artisan-product-media--blood-moon { background-position:75% 48%; }
+
+        .artisan-product-symbol {
+          display:grid;
+          place-items:center;
+          width:48px;
+          height:48px;
+          border:1px solid rgba(244,208,143,.66);
+          border-radius:50%;
+          color:#f5d795;
+          background:rgba(26,8,40,.62);
+          font:26px/1 Georgia,serif;
+          box-shadow:0 0 22px rgba(225,181,110,.28);
+        }
+
+        .artisan-product-type {
+          color:#f1d494;
+          font-size:10px;
+          letter-spacing:.14em;
+          text-transform:uppercase;
+          text-align:right;
+        }
+
+        .artisan-product-body { padding:18px; }
+        .artisan-product-body h3 {
+          margin:0;
+          color:#fff4df;
+          font:400 22px/1.15 Georgia,serif;
+        }
+        .artisan-product-body p {
+          min-height:64px;
+          margin:10px 0 18px;
+          color:#cdbdd5;
+          font-size:14px;
+          line-height:1.55;
+        }
+
+        .artisan-product-footer {
+          display:flex;
+          align-items:center;
+          justify-content:space-between;
+          gap:12px;
+        }
+
+        .artisan-product-price {
+          color:#f4cf8c;
+          font:400 18px Georgia,serif;
+        }
+
+        .artisan-network-callout {
+          display:flex;
+          align-items:center;
+          justify-content:space-between;
+          gap:22px;
+          margin:22px 0 12px;
+          padding:24px 26px;
+          border:1px solid rgba(196,128,235,.25);
+          border-radius:20px;
+          background:linear-gradient(120deg,rgba(46,17,64,.74),rgba(12,4,21,.82));
+        }
+
+        .artisan-network-callout h2 {
+          margin:0;
+          color:#fff4df;
+          font:400 clamp(23px,3vw,32px)/1.1 Georgia,serif;
+        }
+
+        .artisan-network-callout p {
+          margin:8px 0 0;
+          color:#cdbdd5;
+          line-height:1.55;
+        }
+
         .hecate-portal-band {
           position:relative;
           overflow:hidden;
@@ -420,6 +617,10 @@ function FeaturePage({ data, navigate }) {
           .circle-feature-hero--hecate { min-height:390px; padding:32px 24px; }
           .circle-feature-hero--artisans { min-height:390px; padding:32px 24px; }
           .circle-feature-page--artisans .artisan-founder { padding:24px 0 18px; }
+          .artisan-founder-row,
+          .artisan-network-callout { align-items:flex-start; flex-direction:column; }
+          .artisan-product-grid { grid-template-columns:1fr; }
+          .artisan-product-body p { min-height:0; }
           .hecate-portal-band { padding:24px 18px; }
           .hecate-portal-grid { grid-template-columns:1fr; }
           .hecate-portal { min-height:112px; }
@@ -467,10 +668,58 @@ function FeaturePage({ data, navigate }) {
 
         {data.featured ? (
           <section className="artisan-founder">
-            <span className="artisan-kicker">{data.featured.kicker}</span>
-            <h2>{data.featured.name}</h2>
-            <p>{data.featured.body}</p>
+            <div className="artisan-founder-row">
+              <div className="artisan-founder-copy">
+                <span className="artisan-kicker">{data.featured.kicker}</span>
+                <h2>{data.featured.name}</h2>
+                <p>{data.featured.body}</p>
+              </div>
+              {data.pageKey === 'artisans' ? (
+                <a className="artisan-link" href="https://www.likethemooncraft.com" target="_blank" rel="noreferrer">
+                  Meet the maker
+                </a>
+              ) : null}
+            </div>
           </section>
+        ) : null}
+
+        {data.products ? (
+          <>
+            <section className="artisan-showcase" aria-labelledby="artisan-showcase-title">
+              <div className="artisan-showcase-heading">
+                <p className="artisan-kicker">Selected work from the founding artisan</p>
+                <h2 id="artisan-showcase-title">Made under the same moon.</h2>
+                <p>Begin with a few pieces created by hand, then follow the light back to the full Like the Moon Craft shop.</p>
+              </div>
+              <div className="artisan-product-grid">
+                {data.products.map((product) => (
+                  <article className="artisan-product-card" key={product.key}>
+                    <div className={`artisan-product-media artisan-product-media--${product.key}`}>
+                      <span className="artisan-product-symbol" aria-hidden="true">{product.symbol}</span>
+                      <span className="artisan-product-type">{product.type}</span>
+                    </div>
+                    <div className="artisan-product-body">
+                      <h3>{product.name}</h3>
+                      <p>{product.description}</p>
+                      <div className="artisan-product-footer">
+                        <span className="artisan-product-price">{product.price}</span>
+                        <a className="artisan-product-link" href={product.href} target="_blank" rel="noreferrer">
+                          View in shop
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+            <section className="artisan-network-callout" aria-label="Future artisan invitation">
+              <div>
+                <h2>A place for more hands.</h2>
+                <p>As the Circle grows, this doorway can welcome thoughtful makers, readers, and small spiritual businesses.</p>
+              </div>
+              <span className="artisan-kicker">Artisan invitations coming soon</span>
+            </section>
+          </>
         ) : null}
 
         <section className="circle-feature-grid">
