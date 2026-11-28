@@ -35,22 +35,22 @@ export default function FlameTransition({
       >
         <defs>
           <linearGradient id="realFireGradient" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="1"/>
-            <stop offset="10%" stopColor="#fdf3ff" stopOpacity=".98"/>
-            <stop offset="22%" stopColor="#e9c7ff" stopOpacity=".94"/>
-            <stop offset="38%" stopColor="#cf8cff" stopOpacity=".95"/>
-            <stop offset="55%" stopColor="#a94dff" stopOpacity=".9"/>
-            <stop offset="72%" stopColor="#7a2fff" stopOpacity=".7"/>
-            <stop offset="100%" stopColor="#1c082c" stopOpacity="0"/>
+            <stop offset="0%" stopColor="#fffdf0" stopOpacity="1"/>
+            <stop offset="10%" stopColor="#fff3b0" stopOpacity=".99"/>
+            <stop offset="22%" stopColor="#ffd46a" stopOpacity=".96"/>
+            <stop offset="38%" stopColor="#ff9e32" stopOpacity=".95"/>
+            <stop offset="55%" stopColor="#ef5421" stopOpacity=".9"/>
+            <stop offset="72%" stopColor="#6d2d78" stopOpacity=".72"/>
+            <stop offset="100%" stopColor="#21102e" stopOpacity="0"/>
           </linearGradient>
 
           <linearGradient id="realFireCore" x1="0" y1="1" x2="0" y2="0">
             <stop offset="0%" stopColor="#ffffff" stopOpacity="1"/>
-            <stop offset="18%" stopColor="#fff8ff" stopOpacity=".98"/>
-            <stop offset="36%" stopColor="#f3d9ff" stopOpacity=".92"/>
-            <stop offset="56%" stopColor="#d59cff" stopOpacity=".78"/>
-            <stop offset="78%" stopColor="#9a54ff" stopOpacity=".42"/>
-            <stop offset="100%" stopColor="#5f2ea8" stopOpacity="0"/>
+            <stop offset="18%" stopColor="#fff9d6" stopOpacity=".99"/>
+            <stop offset="36%" stopColor="#ffd978" stopOpacity=".94"/>
+            <stop offset="56%" stopColor="#ff9a34" stopOpacity=".8"/>
+            <stop offset="78%" stopColor="#dc4524" stopOpacity=".46"/>
+            <stop offset="100%" stopColor="#71317d" stopOpacity="0"/>
           </linearGradient>
 
           <filter id="realFireTurbulence" x="-35%" y="-35%" width="170%" height="170%">
@@ -140,12 +140,15 @@ export default function FlameTransition({
         </g>
 
         <g className="fire-haze-sheet" filter="url(#realFireSoft)" opacity=".54">
-          <ellipse cx="500" cy="710" rx="470" ry="330" fill="#6e2dc7"/>
-          <ellipse cx="500" cy="760" rx="350" ry="250" fill="#b05cff" opacity=".42"/>
-          <ellipse cx="500" cy="655" rx="280" ry="220" fill="#8a63ff" opacity=".32"/>
+          <ellipse cx="500" cy="710" rx="470" ry="330" fill="#8d2f31"/>
+          <ellipse cx="500" cy="760" rx="350" ry="250" fill="#ef6a2f" opacity=".42"/>
+          <ellipse cx="500" cy="655" rx="280" ry="220" fill="#ffbf55" opacity=".32"/>
+          <ellipse cx="500" cy="530" rx="230" ry="270" fill="#7545a8" opacity=".28"/>
         </g>
       </svg>
 
+      <div className="real-fire-core" aria-hidden="true"/>
+      <div className="real-fire-smoke" aria-hidden="true"/>
       <div className="real-fire-embers" aria-hidden="true">
         {Array.from({length:60}).map((_,i)=>(
           <i
@@ -184,7 +187,7 @@ export default function FlameTransition({
 
           <path
             className="initiate-rim"
-            d="M110 30 C81 30 66 55 68 84 C69 96 73 105 80 113 C57 129 45 157 42 194 C38 251 26 314 18 399 C15 439 29 475 50 504 L170 504 C191 475 205 439 202 399 C194 314 182 251 178 194 C175 157 163 129 140 113 C147 105 151 96 152 84 C154 55 139 30 110 30 Z"
+            d="M110 28 C87 28 73 44 73 69 C73 88 79 103 91 113 C73 119 62 132 54 151 C47 168 43 187 42 208 L37 288 C36 322 37 360 47 394 C53 417 63 441 74 459 L81 507 L139 507 L146 459 C157 441 167 417 173 394 C183 360 184 322 183 288 L178 208 C177 187 173 168 166 151 C158 132 147 119 129 113 C141 103 147 88 147 69 C147 44 133 28 110 28 Z"
             fill="none"
             stroke="url(#initiateRim)"
             strokeWidth="5"
@@ -192,36 +195,33 @@ export default function FlameTransition({
             filter="url(#initiateGlow)"
           />
 
-          <ellipse cx="110" cy="76" rx="36" ry="45" fill="url(#initiateBody)"/>
+          <ellipse cx="110" cy="72" rx="29" ry="37" fill="url(#initiateBody)"/>
 
           <path
             className="initiate-hair"
-            d="M72 67 C73 34 91 20 110 20 C134 20 150 38 151 68 C152 102 139 128 142 164 C133 146 125 135 110 132 C95 135 87 146 78 164 C81 128 68 102 72 67 Z"
+            d="M82 67 C82 39 96 25 112 25 C131 25 141 42 140 69 C139 93 130 108 123 116 C118 109 113 104 110 101 C105 106 100 111 96 117 C88 106 81 91 82 67 Z"
             fill="#08040d"
           />
 
           <path
             className="initiate-body"
-            d="M83 118 C68 128 56 148 52 179 C46 229 35 286 28 354 C23 402 29 458 54 506 L166 506 C191 458 197 402 192 354 C185 286 174 229 168 179 C164 148 152 128 137 118 C131 134 123 143 110 145 C97 143 89 134 83 118 Z"
+            d="M88 120 C76 130 69 146 65 169 C62 194 60 232 61 273 L66 321 C69 350 78 372 89 389 C96 397 103 401 110 402 C117 401 124 397 131 389 C142 372 151 350 154 321 L159 273 C160 232 158 194 155 169 C151 146 144 130 132 120 C126 133 119 141 110 143 C101 141 94 133 88 120 Z"
             fill="url(#initiateBody)"
           />
 
+          <path className="initiate-leg-left" d="M90 365 C85 397 82 430 81 459 L76 503 L101 503 L108 397 L108 365 Z"/>
+          <path className="initiate-leg-right" d="M112 365 L112 397 L119 503 L144 503 L139 459 C138 430 135 397 130 365 Z"/>
+
           <path
             className="initiate-left-arm"
-            d="M58 164 C43 190 38 230 39 280 C40 318 35 351 26 381 C21 395 23 406 32 411 C40 416 49 411 52 399 C62 360 66 323 63 279 C60 234 66 198 75 177 Z"
+            d="M79 151 C65 164 57 184 53 211 L49 267 C48 288 45 308 39 326 L32 346 C29 355 33 364 41 367 C49 370 56 364 59 356 L69 320 C75 300 79 278 81 250 L86 186 Z"
             fill="#09050e"
           />
 
           <path
             className="initiate-right-arm"
-            d="M162 164 C177 190 182 230 181 280 C180 318 185 351 194 381 C199 395 197 406 188 411 C180 416 171 411 168 399 C158 360 154 323 157 279 C160 234 154 198 145 177 Z"
+            d="M141 151 C155 164 163 184 167 211 L171 267 C172 288 175 308 181 326 L188 346 C191 355 187 364 179 367 C171 370 164 364 161 356 L151 320 C145 300 141 278 139 250 L134 186 Z"
             fill="#09050e"
-          />
-
-          <path
-            d="M84 505 C79 472 77 438 80 402 C84 365 94 328 110 302 C126 328 136 365 140 402 C143 438 141 472 136 505 Z"
-            fill="#050208"
-            opacity=".9"
           />
         </svg>
       </div>
