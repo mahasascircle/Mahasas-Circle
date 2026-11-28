@@ -35,22 +35,22 @@ export default function FlameTransition({
       >
         <defs>
           <linearGradient id="realFireGradient" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0%" stopColor="#fffdf0" stopOpacity="1"/>
-            <stop offset="10%" stopColor="#fff3b0" stopOpacity=".99"/>
-            <stop offset="22%" stopColor="#ffd46a" stopOpacity=".96"/>
-            <stop offset="38%" stopColor="#ff9e32" stopOpacity=".95"/>
-            <stop offset="55%" stopColor="#ef5421" stopOpacity=".9"/>
-            <stop offset="72%" stopColor="#6d2d78" stopOpacity=".72"/>
-            <stop offset="100%" stopColor="#21102e" stopOpacity="0"/>
+            <stop offset="0%" stopColor="#fff8ff" stopOpacity="1"/>
+            <stop offset="10%" stopColor="#f0d7ff" stopOpacity=".99"/>
+            <stop offset="22%" stopColor="#d9a2ff" stopOpacity=".96"/>
+            <stop offset="38%" stopColor="#b96be8" stopOpacity=".95"/>
+            <stop offset="55%" stopColor="#7d35b5" stopOpacity=".9"/>
+            <stop offset="72%" stopColor="#54247f" stopOpacity=".78"/>
+            <stop offset="100%" stopColor="#190b2d" stopOpacity="0"/>
           </linearGradient>
 
           <linearGradient id="realFireCore" x1="0" y1="1" x2="0" y2="0">
             <stop offset="0%" stopColor="#ffffff" stopOpacity="1"/>
-            <stop offset="18%" stopColor="#fff9d6" stopOpacity=".99"/>
-            <stop offset="36%" stopColor="#ffd978" stopOpacity=".94"/>
-            <stop offset="56%" stopColor="#ff9a34" stopOpacity=".8"/>
-            <stop offset="78%" stopColor="#dc4524" stopOpacity=".46"/>
-            <stop offset="100%" stopColor="#71317d" stopOpacity="0"/>
+            <stop offset="18%" stopColor="#fff4e3" stopOpacity=".99"/>
+            <stop offset="36%" stopColor="#e9c1ff" stopOpacity=".94"/>
+            <stop offset="56%" stopColor="#b76be7" stopOpacity=".8"/>
+            <stop offset="78%" stopColor="#702aa1" stopOpacity=".52"/>
+            <stop offset="100%" stopColor="#2b1048" stopOpacity="0"/>
           </linearGradient>
 
           <filter id="realFireTurbulence" x="-35%" y="-35%" width="170%" height="170%">
