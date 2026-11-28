@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { formatMoonDate, getLunarPhase } from '../lib/celestial';
 
 const copy = {
   threads: ['Silver Threads', 'Private conversations woven with care and intention.'],
@@ -284,7 +285,138 @@ function FeaturePage({ data, navigate }) {
   );
 }
 
+function MoonWorkPage({ navigate }) {
+  const [now, setNow] = useState(() => new Date());
+  const [entry, setEntry] = useState('');
+  const [entries, setEntries] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('mahasa.moonwork.entries.v1') || '[]');
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  });
+  const phase = useMemo(() => getLunarPhase(now), [now]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 60000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  function saveEntry(event) {
+    event.preventDefault();
+    const text = entry.trim();
+    if (!text) return;
+    const next = [{
+      id: `moon-${Date.now()}`,
+      text,
+      phase: phase.name,
+      illumination: phase.illumination,
+      createdAt: new Date().toISOString()
+    }, ...entries].slice(0, 50);
+    try {
+      localStorage.setItem('mahasa.moonwork.entries.v1', JSON.stringify(next));
+      setEntries(next);
+      setEntry('');
+    } catch {
+      // The reflection remains in the textarea when browser storage is unavailable.
+    }
+  }
+
+  return (
+    <main className="circle-feature-page moon-work-page">
+      <style>{`
+        .moon-work-page { --feature-accent:#d8c8ef; --feature-glow:rgba(190,170,235,.34); }
+        .moonwork-hero { margin:54px auto 20px; padding:46px 24px 38px; text-align:center; border:1px solid rgba(216,200,239,.36); border-radius:28px; background:radial-gradient(circle at 50% 0,rgba(190,170,235,.18),transparent 34%),linear-gradient(145deg,rgba(18,9,25,.94),rgba(5,2,8,.86)); box-shadow:0 35px 90px rgba(0,0,0,.44); }
+        .moonwork-symbol { width:118px; height:118px; margin:0 auto 18px; display:grid; place-items:center; border:1px solid rgba(216,200,239,.7); border-radius:50%; color:#e7dcf5; font:62px/1 Georgia,serif; background:radial-gradient(circle,rgba(190,170,235,.3),rgba(5,2,8,.92) 70%); box-shadow:0 0 48px rgba(190,170,235,.3); }
+        .moonwork-hero h1 { margin:0; font:400 clamp(46px,8vw,78px)/1 Georgia,serif; letter-spacing:-.02em; }
+        .moonwork-hero p { max-width:700px; margin:18px auto 0; color:#d9cddd; font-size:17px; line-height:1.7; }
+        .moonwork-meta { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin:26px auto 0; }
+        .moonwork-meta span { min-width:145px; padding:12px 15px; border:1px solid rgba(235,225,241,.14); border-radius:14px; background:rgba(255,255,255,.025); color:#ad9ab5; font-size:11px; text-transform:uppercase; letter-spacing:.09em; }
+        .moonwork-meta strong { display:block; margin-bottom:5px; color:#f7f1f8; font:400 20px Georgia,serif; letter-spacing:0; text-transform:none; }
+        .moonwork-invitation { color:#e6d4f1!important; font:italic 17px/1.6 Georgia,serif!important; }
+        .moonwork-layout { display:grid; grid-template-columns:1fr 1.25fr; gap:14px; margin:14px 0; }
+        .moonwork-card { border:1px solid rgba(235,225,241,.15); border-radius:20px; padding:24px; background:linear-gradient(145deg,rgba(18,9,25,.91),rgba(6,3,10,.86)); box-shadow:0 20px 50px rgba(0,0,0,.22); }
+        .moonwork-card h2 { margin:0 0 9px; color:#fff8ff; font:400 25px Georgia,serif; }
+        .moonwork-card p { margin:0; color:#cbbdce; line-height:1.65; }
+        .moonwork-form { display:grid; gap:9px; }
+        .moonwork-form label { color:#e8dced; font-size:13px; }
+        .moonwork-form textarea { min-height:146px; resize:vertical; padding:13px; border:1px solid rgba(235,225,241,.2); border-radius:14px; outline:0; color:#fff; background:rgba(0,0,0,.3); line-height:1.55; }
+        .moonwork-form textarea:focus { border-color:#c98beb; box-shadow:0 0 0 3px rgba(189,120,239,.1); }
+        .moonwork-form-footer { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+        .moonwork-form-footer span { color:#a995b0; font-size:12px; }
+        .moonwork-form button { padding:11px 16px; border:1px solid rgba(216,200,239,.48); border-radius:999px; color:#fff; background:rgba(189,120,239,.15); cursor:pointer; }
+        .moonwork-form button:hover,.moonwork-form button:focus-visible { background:rgba(189,120,239,.3); }
+        .moonwork-entries { display:grid; gap:9px; margin-top:15px; }
+        .moonwork-entry { padding:14px; border:1px solid rgba(235,225,241,.12); border-radius:14px; background:rgba(255,255,255,.025); }
+        .moonwork-entry-meta { display:flex; justify-content:space-between; gap:10px; color:#a995b0; font-size:11px; }
+        .moonwork-entry-meta strong { color:#d9c3eb; font-weight:500; }
+        .moonwork-entry p { margin-top:8px; white-space:pre-wrap; }
+        .moonwork-empty { margin-top:15px; padding:18px; border:1px dashed rgba(235,225,241,.2); border-radius:14px; color:#a995b0; text-align:center; }
+        .moonwork-note { margin:20px auto 46px; padding:18px 20px; border-top:1px solid rgba(235,225,241,.13); color:#ad9ab5; font:italic 14px/1.6 Georgia,serif; text-align:center; }
+        @media (max-width:720px) { .moonwork-hero { margin-top:34px; padding:38px 18px 32px; } .moonwork-layout { grid-template-columns:1fr; } .moonwork-hero p { font-size:15px; } }
+      `}</style>
+
+      <div className="circle-feature-shell">
+        <button className="circle-return" onClick={() => navigate('/sanctuary')}>← Return to the Sanctuary</button>
+
+        <section className="moonwork-hero">
+          <p className="circle-feature-eyebrow">Live Lunar Practice</p>
+          <div className="moonwork-symbol" aria-hidden="true">{phase.symbol}</div>
+          <h1>Moon Work</h1>
+          <p>Follow the living rhythm of the moon, keep a private record of what you are tending, and return to your own cycles with compassion.</p>
+          <div className="moonwork-meta" aria-label="Current lunar information">
+            <span><strong>{phase.name}</strong>current phase</span>
+            <span><strong>{phase.illumination}%</strong>illumination</span>
+            <span><strong>Day {phase.cycleDay}</strong>of the lunar cycle</span>
+          </div>
+          <p className="moonwork-invitation">{phase.invitation}</p>
+        </section>
+
+        <section className="moonwork-layout">
+          <article className="moonwork-card">
+            <h2>Tonight’s Moon</h2>
+            <p>The phase is calculated from today’s date in your browser. It updates as the cycle moves, without sending your activity anywhere.</p>
+            <p style={{marginTop:'14px',color:'#e6d4f1'}}>The next new moon arrives in about {Math.max(1, Math.round(phase.daysUntilNew))} days.</p>
+          </article>
+
+          <form className="moonwork-card moonwork-form" onSubmit={saveEntry}>
+            <h2>Leave a moon note.</h2>
+            <label htmlFor="moonwork-entry">What are you noticing, calling in, or releasing?</label>
+            <textarea id="moonwork-entry" maxLength={500} value={entry} onChange={(event) => setEntry(event.target.value)} placeholder="A few honest words are enough..." />
+            <div className="moonwork-form-footer">
+              <span>{entry.length}/500 · saved on this device</span>
+              <button type="submit" disabled={!entry.trim()}>Save moon note</button>
+            </div>
+          </form>
+        </section>
+
+        <section className="moonwork-card">
+          <h2>Your cycle archive</h2>
+          <p>Private notes recorded across the lunar cycle.</p>
+          {entries.length ? (
+            <div className="moonwork-entries">
+              {entries.map((item) => (
+                <article className="moonwork-entry" key={item.id}>
+                  <div className="moonwork-entry-meta"><strong>{item.phase} · {item.illumination}% illuminated</strong><span>{formatMoonDate(item.createdAt)}</span></div>
+                  <p>{item.text}</p>
+                </article>
+              ))}
+            </div>
+          ) : <div className="moonwork-empty">Your first moon note will be kept here.</div>}
+        </section>
+
+        <p className="moonwork-note">Moon Work is a private practice. Nothing here is shared with the Circle or stored on a server.</p>
+      </div>
+    </main>
+  );
+}
+
 export default function CircleSection({ section, navigate }) {
+  if (section === 'moonwork') {
+    return <MoonWorkPage navigate={navigate} />;
+  }
+
   if (featurePages[section]) {
     return <FeaturePage data={featurePages[section]} navigate={navigate} />;
   }
