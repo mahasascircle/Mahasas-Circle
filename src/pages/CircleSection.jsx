@@ -531,6 +531,61 @@ function FeaturePage({ data, navigate }) {
         .hecate-portal strong { margin-top:18px; color:#fff2df; font:400 21px Georgia,serif; }
         .hecate-portal small { margin-top:5px; color:#cdbdd2; font-size:11px; letter-spacing:.06em; }
 
+        .hecate-practice-band {
+          display:grid;
+          grid-template-columns:.82fr 1.18fr;
+          gap:20px;
+          margin:22px 0 18px;
+          padding:26px 0 10px;
+          background:radial-gradient(circle at 16% 40%,rgba(182,93,231,.14),transparent 52%);
+        }
+        .hecate-practice-heading { max-width:360px; }
+        .hecate-practice-heading h2 {
+          margin:0;
+          color:#fff3df;
+          font:400 clamp(28px,4vw,42px)/1.08 Georgia,serif;
+        }
+        .hecate-practice-heading p:last-child {
+          margin:11px 0 0;
+          color:#d7c7de;
+          line-height:1.65;
+        }
+        .hecate-practice-grid {
+          display:grid;
+          grid-template-columns:repeat(3,1fr);
+          gap:11px;
+        }
+        .hecate-practice-card {
+          min-height:156px;
+          padding:17px;
+          border:1px solid rgba(223,172,255,.22);
+          border-radius:17px;
+          background:linear-gradient(145deg,rgba(28,11,39,.88),rgba(8,3,15,.88));
+          box-shadow:0 18px 42px rgba(0,0,0,.2);
+        }
+        .hecate-practice-card span {
+          display:grid;
+          place-items:center;
+          width:28px;
+          height:28px;
+          margin-bottom:15px;
+          border:1px solid rgba(239,200,121,.58);
+          border-radius:50%;
+          color:#f0c77f;
+          font:11px Georgia,serif;
+        }
+        .hecate-practice-card h3 {
+          margin:0 0 7px;
+          color:#fff2df;
+          font:400 18px/1.15 Georgia,serif;
+        }
+        .hecate-practice-card p {
+          margin:0;
+          color:#cdbdd5;
+          font-size:13px;
+          line-height:1.55;
+        }
+
         .hecate-ritual-callout {
           display:flex;
           align-items:center;
@@ -666,6 +721,33 @@ function FeaturePage({ data, navigate }) {
           </section>
         ) : null}
 
+        {data.pageKey === 'hecate' ? (
+          <section className="hecate-practice-band" aria-labelledby="hecate-practice-title">
+            <div className="hecate-practice-heading">
+              <p className="hecate-band-kicker">A simple way to begin</p>
+              <h2 id="hecate-practice-title">Let the threshold teach you.</h2>
+              <p>Hecate’s work can be quiet and practical: notice the choice, tend the light, and let the next honest step become visible.</p>
+            </div>
+            <div className="hecate-practice-grid">
+              <article className="hecate-practice-card">
+                <span aria-hidden="true">01</span>
+                <h3>Name the crossroads</h3>
+                <p>Write down the choice in front of you without asking it to become certain too quickly.</p>
+              </article>
+              <article className="hecate-practice-card">
+                <span aria-hidden="true">02</span>
+                <h3>Carry one key</h3>
+                <p>Choose one symbol, boundary, or question to carry with you through the day.</p>
+              </article>
+              <article className="hecate-practice-card">
+                <span aria-hidden="true">03</span>
+                <h3>Leave a light</h3>
+                <p>Close with gratitude, a small offering, or one act of care that keeps the hearth warm.</p>
+              </article>
+            </div>
+          </section>
+        ) : null}
+
         {data.featured ? (
           <section className="artisan-founder">
             <div className="artisan-founder-row">
@@ -762,11 +844,17 @@ function MoonWorkPage({ navigate }) {
     }
   });
   const phase = useMemo(() => getLunarPhase(now), [now]);
+  const [selectedPhaseKey, setSelectedPhaseKey] = useState(phase.key);
+  const selectedPhase = PHASES.find((item) => item.key === selectedPhaseKey) || phase;
 
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date()), 60000);
     return () => window.clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    setSelectedPhaseKey(phase.key);
+  }, [phase.key]);
 
   function saveEntry(event) {
     event.preventDefault();
@@ -795,7 +883,7 @@ function MoonWorkPage({ navigate }) {
         .moon-work-page::after { content:""; position:fixed; inset:-3%; z-index:0; pointer-events:none; opacity:.22; background:linear-gradient(180deg,rgba(3,7,16,.35),rgba(3,7,16,.88) 72%),url('/assets/sanctuary-cinematic.png') center 30%/cover no-repeat; filter:saturate(1.22) contrast(1.1); transform:scale(1.04); }
         .moon-work-page .circle-feature-shell { position:relative; z-index:1; }
         .moon-work-page .circle-return { border-color:rgba(236,195,123,.4); color:#f2d3a3; background:rgba(8,6,15,.72); box-shadow:0 0 22px rgba(201,128,238,.12); }
-        .moonwork-hero { position:relative; isolation:isolate; overflow:hidden; margin:54px auto 20px; padding:46px 24px 38px; text-align:center; border:1px solid rgba(231,180,101,.48); border-radius:28px; background:radial-gradient(circle at 50% 8%,rgba(218,164,255,.2),transparent 25%),radial-gradient(circle at 50% 100%,rgba(100,55,147,.24),transparent 52%),linear-gradient(145deg,rgba(8,16,29,.95),rgba(18,7,29,.94)); box-shadow:0 35px 90px rgba(0,0,0,.5),0 0 0 1px rgba(184,113,226,.1),inset 0 1px 0 rgba(255,241,211,.1); }
+        .moonwork-hero { position:relative; isolation:isolate; overflow:hidden; margin:54px auto 20px; padding:46px 24px 38px; text-align:center; border:0; border-radius:24px; background:radial-gradient(circle at 50% 8%,rgba(218,164,255,.2),transparent 25%),radial-gradient(circle at 50% 100%,rgba(100,55,147,.24),transparent 52%),linear-gradient(145deg,rgba(8,16,29,.95),rgba(18,7,29,.94)); box-shadow:0 35px 90px rgba(0,0,0,.5); }
         .moonwork-hero::before { content:""; position:absolute; inset:0; z-index:-2; opacity:.75; background-image:radial-gradient(circle at 8% 24%,rgba(255,227,174,.82) 0 1px,transparent 1.8px),radial-gradient(circle at 85% 18%,rgba(226,211,255,.7) 0 1px,transparent 1.7px),radial-gradient(circle at 76% 72%,rgba(255,255,255,.52) 0 1px,transparent 1.8px),radial-gradient(circle at 23% 78%,rgba(207,183,255,.5) 0 1px,transparent 1.8px); background-size:190px 190px,260px 260px,320px 320px,230px 230px; animation:moonworkStarDrift 28s linear infinite; }
         .moonwork-hero::after { content:""; position:absolute; z-index:-1; left:50%; top:30px; width:360px; height:190px; transform:translateX(-50%); border-radius:50%; background:radial-gradient(ellipse,rgba(214,195,255,.16),rgba(158,116,221,.07) 42%,transparent 72%); filter:blur(18px); pointer-events:none; }
         .moonwork-sky { position:relative; width:190px; height:164px; margin:0 auto 4px; display:grid; place-items:center; }
@@ -841,21 +929,22 @@ function MoonWorkPage({ navigate }) {
         .moonwork-guide-practice { position:relative; z-index:1; display:flex; align-items:flex-start; gap:13px; margin:18px 0 0; padding:15px 17px; border-left:2px solid #c98beb; border-radius:0 13px 13px 0; background:rgba(180,105,228,.1); }
         .moonwork-guide-practice strong { flex:0 0 auto; color:#efc879; font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
         .moonwork-guide-practice p { margin:0; color:#eadced; line-height:1.6; }
-        .moonwork-ritual-rail { position:relative; overflow:hidden; margin:14px 0 18px; padding:24px; border:1px solid rgba(225,181,110,.42); border-radius:23px; background:linear-gradient(90deg,rgba(5,8,18,.96),rgba(19,7,31,.72),rgba(5,3,13,.94)),url('/assets/sanctuary-cinematic.png') center 54%/cover no-repeat; box-shadow:0 24px 62px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,239,197,.1); }
-        .moonwork-ritual-rail::before { content:""; position:absolute; inset:12px; border:1px solid rgba(196,128,235,.28); border-radius:17px; pointer-events:none; }
+        .moonwork-ritual-rail { position:relative; overflow:hidden; margin:14px 0 18px; padding:24px 0 12px; border:0; border-radius:24px; background:linear-gradient(90deg,rgba(5,8,18,.7),rgba(19,7,31,.42),rgba(5,3,13,.7)),url('/assets/sanctuary-cinematic.png') center 54%/cover no-repeat; box-shadow:0 24px 62px rgba(0,0,0,.32); }
+        .moonwork-ritual-rail::before { display:none; }
         .moonwork-ritual-heading { position:relative; z-index:1; display:flex; align-items:flex-end; justify-content:space-between; gap:18px; }
         .moonwork-ritual-heading p { margin:0 0 7px!important; color:#efc879!important; font-size:10px!important; letter-spacing:.18em; text-transform:uppercase; }
         .moonwork-ritual-heading h2 { margin:0; color:#fff3df; font:400 clamp(27px,4vw,38px)/1.08 Georgia,serif; }
         .moonwork-ritual-heading span { color:#d7c3df; font-size:12px; text-align:right; }
         .moonwork-ritual-grid { position:relative; z-index:1; display:grid; grid-template-columns:repeat(8,1fr); gap:8px; margin-top:22px; }
-        .moonwork-ritual-door { min-height:112px; display:flex; flex-direction:column; justify-content:space-between; padding:12px 10px; border:1px solid rgba(235,225,241,.17); border-radius:16px 16px 11px 11px; background:linear-gradient(180deg,rgba(8,3,16,.3),rgba(8,3,16,.86)); transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
+        .moonwork-ritual-door { width:100%; min-height:112px; display:flex; flex-direction:column; justify-content:space-between; padding:12px 10px; border:1px solid rgba(235,225,241,.17); border-radius:16px 16px 11px 11px; background:linear-gradient(180deg,rgba(8,3,16,.3),rgba(8,3,16,.86)); color:inherit; font:inherit; text-align:left; cursor:pointer; transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
         .moonwork-ritual-door:hover { transform:translateY(-3px); border-color:rgba(242,206,142,.76); box-shadow:0 0 22px rgba(189,120,239,.24); }
         .moonwork-ritual-door.is-current { border-color:#efc879; background:linear-gradient(180deg,rgba(113,48,157,.42),rgba(8,3,16,.9)); box-shadow:0 0 0 2px rgba(189,120,239,.16),0 0 28px rgba(189,120,239,.3); }
+        .moonwork-ritual-door.is-selected { border-color:#c98beb; box-shadow:0 0 0 2px rgba(201,139,235,.16),0 0 28px rgba(189,120,239,.26); }
         .moonwork-ritual-door-symbol { color:#f0c7ff; font-size:23px; text-shadow:0 0 16px rgba(189,120,239,.65); }
         .moonwork-ritual-door strong { color:#fff1df; font:400 14px/1.15 Georgia,serif; }
         .moonwork-ritual-door small { color:#cdbbd3; font-size:10px; line-height:1.3; }
-        .moonwork-art-band { position:relative; min-height:280px; display:flex; align-items:flex-end; overflow:hidden; margin:18px 0 14px; border:1px solid rgba(236,191,113,.52); border-radius:25px; background:linear-gradient(90deg,rgba(3,7,16,.96) 0%,rgba(5,9,22,.62) 42%,rgba(8,5,18,.28) 72%,rgba(8,4,14,.78) 100%),url('/assets/sanctuary-cinematic.png') center 21%/cover no-repeat; box-shadow:0 24px 70px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,239,197,.14); }
-        .moonwork-art-band::before { content:""; position:absolute; inset:13px; border:1px solid rgba(244,204,132,.38); border-radius:18px; pointer-events:none; }
+        .moonwork-art-band { position:relative; min-height:280px; display:flex; align-items:flex-end; overflow:hidden; margin:18px 0 14px; border:0; border-radius:24px; background:linear-gradient(90deg,rgba(3,7,16,.96) 0%,rgba(5,9,22,.62) 42%,rgba(8,5,18,.28) 72%,rgba(8,4,14,.78) 100%),url('/assets/sanctuary-cinematic.png') center 21%/cover no-repeat; box-shadow:0 24px 70px rgba(0,0,0,.38); }
+        .moonwork-art-band::before { display:none; }
         .moonwork-art-band::after { content:"✦"; position:absolute; top:20px; right:28px; color:#f2c77b; font-size:18px; text-shadow:0 0 16px rgba(241,190,109,.8); }
         .moonwork-art-copy { position:relative; z-index:1; max-width:450px; padding:34px 34px 30px; text-shadow:0 2px 18px rgba(0,0,0,.9); }
         .moonwork-art-copy .moonwork-art-kicker { margin:0 0 10px; color:#f0c77f; font-size:11px; letter-spacing:.18em; text-transform:uppercase; }
@@ -896,7 +985,7 @@ function MoonWorkPage({ navigate }) {
         .moonwork-empty { margin-top:15px; padding:18px; border:1px dashed rgba(235,225,241,.2); border-radius:14px; color:#a995b0; text-align:center; }
         .moonwork-note { margin:20px auto 46px; padding:18px 20px; border-top:1px solid rgba(235,225,241,.13); color:#ad9ab5; font:italic 14px/1.6 Georgia,serif; text-align:center; }
         @media (max-width:900px) { .moonwork-ritual-grid { grid-template-columns:repeat(4,1fr); } }
-        @media (max-width:720px) { .moonwork-hero { margin-top:34px; padding:38px 18px 32px; } .moonwork-art-band { min-height:260px; } .moonwork-art-copy { padding:29px 24px 24px; } .moonwork-art-grid,.moonwork-layout { grid-template-columns:1fr; } .moonwork-guide-grid { grid-template-columns:repeat(2,1fr); } .moonwork-guide-practice { display:block; } .moonwork-guide-practice strong { display:block; margin-bottom:7px; } .moonwork-ritual-rail { padding:22px 16px; } .moonwork-ritual-heading { display:block; } .moonwork-ritual-heading span { display:block; margin-top:8px; text-align:left; } .moonwork-ritual-grid { grid-template-columns:repeat(2,1fr); } .moonwork-hero p { font-size:15px; } }
+        @media (max-width:720px) { .moonwork-hero { margin-top:34px; padding:38px 18px 32px; } .moonwork-art-band { min-height:260px; } .moonwork-art-copy { padding:29px 24px 24px; } .moonwork-art-grid,.moonwork-layout { grid-template-columns:1fr; } .moonwork-guide-grid { grid-template-columns:repeat(2,1fr); } .moonwork-guide-practice { display:block; } .moonwork-guide-practice strong { display:block; margin-bottom:7px; } .moonwork-ritual-rail { padding:22px 0 12px; } .moonwork-ritual-heading { display:block; } .moonwork-ritual-heading span { display:block; margin-top:8px; text-align:left; } .moonwork-ritual-grid { grid-template-columns:repeat(2,1fr); } .moonwork-hero p { font-size:15px; } .hecate-practice-band { grid-template-columns:1fr; gap:14px; } .hecate-practice-grid { grid-template-columns:1fr; } }
       `}</style>
 
       <div className="circle-feature-shell">
@@ -928,12 +1017,12 @@ function MoonWorkPage({ navigate }) {
 
         <section className="moonwork-phase-guide" aria-labelledby="moonwork-phase-guide-title">
           <div className="moonwork-guide-heading">
-            <p className="moonwork-guide-kicker">Phase wisdom · {phase.name}</p>
+            <p className="moonwork-guide-kicker">Phase wisdom · {selectedPhase.name}</p>
             <h2 id="moonwork-phase-guide-title">What this moon phase supports</h2>
-            <p>{phase.guidance}</p>
+            <p>{selectedPhase.guidance}</p>
           </div>
           <div className="moonwork-guide-grid">
-            {phase.goodFor.map((item, index) => (
+            {selectedPhase.goodFor.map((item, index) => (
               <article className="moonwork-guide-item" key={item}>
                 <span aria-hidden="true">{index + 1}</span>
                 <strong>{item}</strong>
@@ -942,7 +1031,7 @@ function MoonWorkPage({ navigate }) {
           </div>
           <div className="moonwork-guide-practice">
             <strong>A gentle practice</strong>
-            <p>{phase.practice}</p>
+            <p>{selectedPhase.practice}</p>
           </div>
         </section>
 
@@ -952,15 +1041,22 @@ function MoonWorkPage({ navigate }) {
               <p>The lunar path</p>
               <h2 id="moonwork-ritual-rail-title">Eight doors, one returning rhythm.</h2>
             </div>
-            <span>Each phase offers a different kind of work.</span>
+            <span>{selectedPhase.key === phase.key ? 'Your current phase is open.' : `Viewing ${selectedPhase.name}.`}</span>
           </div>
           <div className="moonwork-ritual-grid">
             {PHASES.map((item) => (
-              <article className={`moonwork-ritual-door ${phase.key === item.key ? 'is-current' : ''}`} key={item.key}>
+              <button
+                type="button"
+                className={`moonwork-ritual-door ${phase.key === item.key ? 'is-current' : ''} ${selectedPhase.key === item.key ? 'is-selected' : ''}`}
+                key={item.key}
+                aria-label={`View ${item.name} guidance`}
+                aria-pressed={selectedPhase.key === item.key}
+                onClick={() => setSelectedPhaseKey(item.key)}
+              >
                 <span className="moonwork-ritual-door-symbol" aria-hidden="true">{item.symbol}</span>
                 <strong>{item.name}</strong>
                 <small>{item.goodFor[0]}</small>
-              </article>
+              </button>
             ))}
           </div>
         </section>
