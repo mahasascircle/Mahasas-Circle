@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { formatMoonDate, getLunarPhase } from '../lib/celestial';
+import { formatMoonDate, getLunarPhase, PHASES } from '../lib/celestial';
 
 const copy = {
   threads: ['Silver Threads', 'Private conversations woven with care and intention.'],
@@ -33,6 +33,7 @@ const featurePages = {
     ]
   },
   hecate: {
+    pageKey: 'hecate',
     eyebrow: 'Crossroads • Keys • Flame',
     title: "Hecate’s Hearth",
     symbol: '✦',
@@ -83,7 +84,7 @@ function ReturnButton({ navigate }) {
 function FeaturePage({ data, navigate }) {
   return (
     <main
-      className="circle-feature-page"
+      className={`circle-feature-page ${data.pageKey ? `circle-feature-page--${data.pageKey}` : ''}`}
       style={{
         '--feature-accent': data.accent,
         '--feature-glow': data.glow
@@ -180,6 +181,125 @@ function FeaturePage({ data, navigate }) {
           line-height: 1.75;
         }
 
+        .circle-feature-page--hecate {
+          background:
+            radial-gradient(circle at 50% 0, rgba(172,88,232,.28), transparent 30%),
+            radial-gradient(circle at 12% 72%, rgba(104,47,132,.22), transparent 28%),
+            linear-gradient(180deg,#0b0412 0%,#030105 78%);
+        }
+
+        .circle-feature-page--hecate::after {
+          content:"";
+          position:fixed;
+          inset:-4%;
+          z-index:0;
+          pointer-events:none;
+          opacity:.2;
+          background:
+            linear-gradient(180deg,rgba(5,1,10,.08),rgba(5,1,10,.9) 82%),
+            url('/assets/sanctuary-cinematic.png') center 36%/cover no-repeat;
+          filter:saturate(1.3) contrast(1.08);
+          transform:scale(1.04);
+        }
+
+        .circle-feature-page--hecate .circle-feature-shell { z-index:1; }
+
+        .circle-feature-hero--hecate {
+          min-height:430px;
+          display:flex;
+          flex-direction:column;
+          align-items:flex-start;
+          justify-content:flex-end;
+          text-align:left;
+          padding:44px;
+          border-color:rgba(225,181,110,.52);
+          background:
+            linear-gradient(90deg,rgba(7,2,12,.96) 0%,rgba(8,3,15,.78) 42%,rgba(8,3,15,.25) 100%),
+            url('/assets/sanctuary-cinematic.png') center 51%/cover no-repeat;
+          box-shadow:0 35px 90px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,239,197,.13);
+          text-shadow:0 2px 20px rgba(0,0,0,.8);
+        }
+
+        .circle-feature-hero--hecate::before {
+          content:"";
+          position:absolute;
+          inset:13px;
+          border:1px solid rgba(244,204,132,.38);
+          border-radius:18px;
+          pointer-events:none;
+        }
+
+        .circle-feature-hero--hecate .circle-feature-symbol {
+          margin:0 0 20px;
+          color:#f0c7ff;
+          background:radial-gradient(circle,rgba(177,87,231,.42),rgba(10,2,17,.9) 70%);
+          box-shadow:0 0 24px rgba(189,120,239,.38),0 0 65px rgba(132,53,176,.28);
+        }
+
+        .circle-feature-hero--hecate .circle-feature-description { max-width:660px; margin-left:0; }
+
+        .hecate-portal-band {
+          position:relative;
+          overflow:hidden;
+          margin:18px 0;
+          padding:28px;
+          border:1px solid rgba(225,181,110,.46);
+          border-radius:24px;
+          background:
+            linear-gradient(90deg,rgba(6,2,12,.95),rgba(17,6,29,.72) 52%,rgba(8,3,15,.88)),
+            url('/assets/sanctuary-cinematic.png') center 73%/cover no-repeat;
+          box-shadow:0 26px 70px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,238,204,.1);
+        }
+
+        .hecate-portal-band::before {
+          content:"";
+          position:absolute;
+          inset:12px;
+          border:1px solid rgba(196,128,235,.32);
+          border-radius:17px;
+          pointer-events:none;
+        }
+
+        .hecate-band-heading,
+        .hecate-portal-grid { position:relative; z-index:1; }
+        .hecate-band-heading { max-width:640px; }
+        .hecate-band-kicker { margin:0 0 9px; color:#efc879; font-size:10px; letter-spacing:.18em; text-transform:uppercase; }
+        .hecate-band-heading h2 { margin:0; color:#fff3df; font:400 clamp(30px,4vw,46px)/1.08 Georgia,serif; }
+        .hecate-band-heading > p:last-child { margin:12px 0 0; color:#e0d1df; line-height:1.65; }
+
+        .hecate-portal-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:24px; }
+        .hecate-portal {
+          min-height:142px;
+          display:flex;
+          flex-direction:column;
+          justify-content:flex-end;
+          padding:18px;
+          border:1px solid rgba(238,216,177,.44);
+          border-radius:20px 20px 14px 14px;
+          background:linear-gradient(180deg,rgba(7,2,14,.18),rgba(8,2,15,.86));
+          box-shadow:inset 0 0 28px rgba(188,103,236,.08),0 16px 32px rgba(0,0,0,.2);
+          transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+        }
+        .hecate-portal:hover { transform:translateY(-4px); border-color:rgba(244,208,143,.9); box-shadow:0 0 30px rgba(190,110,235,.28); }
+        .hecate-portal-symbol { display:grid; place-items:center; width:38px; height:38px; margin-bottom:auto; border:1px solid rgba(223,172,255,.58); border-radius:50%; color:#f0c7ff; background:rgba(113,42,157,.28); font:22px/1 Georgia,serif; box-shadow:0 0 16px rgba(189,120,239,.25); }
+        .hecate-portal strong { margin-top:18px; color:#fff2df; font:400 21px Georgia,serif; }
+        .hecate-portal small { margin-top:5px; color:#cdbdd2; font-size:11px; letter-spacing:.06em; }
+
+        .hecate-ritual-callout {
+          display:flex;
+          align-items:center;
+          gap:22px;
+          margin:18px 0;
+          padding:26px 30px;
+          border:1px solid rgba(196,128,235,.35);
+          border-radius:22px;
+          background:linear-gradient(135deg,rgba(36,14,51,.9),rgba(8,3,14,.88));
+          box-shadow:0 20px 48px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,238,204,.07);
+        }
+        .hecate-callout-mark { flex:0 0 auto; color:#eecbff; font-size:24px; letter-spacing:.14em; text-shadow:0 0 20px rgba(190,110,235,.7); }
+        .hecate-ritual-callout h2 { margin:0; color:#fff4df; font:400 clamp(25px,4vw,36px)/1.1 Georgia,serif; }
+        .hecate-ritual-callout p:last-child { margin:9px 0 0; color:#d9cddd; line-height:1.65; }
+
         .circle-feature-grid {
           display: grid;
           grid-template-columns: repeat(2,minmax(0,1fr));
@@ -248,6 +368,11 @@ function FeaturePage({ data, navigate }) {
           .circle-feature-page { padding: 16px; }
           .circle-feature-hero { margin-top: 34px; padding: 38px 18px 32px; }
           .circle-feature-grid { grid-template-columns: 1fr; }
+          .circle-feature-hero--hecate { min-height:390px; padding:32px 24px; }
+          .hecate-portal-band { padding:24px 18px; }
+          .hecate-portal-grid { grid-template-columns:1fr; }
+          .hecate-portal { min-height:112px; }
+          .hecate-ritual-callout { align-items:flex-start; flex-direction:column; gap:12px; padding:24px; }
           .circle-feature-description { font-size: 15px; }
         }
       `}</style>
@@ -255,12 +380,39 @@ function FeaturePage({ data, navigate }) {
       <div className="circle-feature-shell">
         <ReturnButton navigate={navigate} />
 
-        <section className="circle-feature-hero">
+        <section className={`circle-feature-hero ${data.pageKey ? `circle-feature-hero--${data.pageKey}` : ''}`}>
           <p className="circle-feature-eyebrow">{data.eyebrow}</p>
           <div className="circle-feature-symbol" aria-hidden="true">{data.symbol}</div>
           <h1>{data.title}</h1>
           <p className="circle-feature-description">{data.description}</p>
         </section>
+
+        {data.pageKey === 'hecate' ? (
+          <section className="hecate-portal-band" aria-labelledby="hecate-portal-title">
+            <div className="hecate-band-heading">
+              <p className="hecate-band-kicker">A living hearth inside the Sanctuary</p>
+              <h2 id="hecate-portal-title">Three flames at the threshold.</h2>
+              <p>Choose the doorway that meets you tonight: the choice before you, the key you are seeking, or the warmth that helps you stay.</p>
+            </div>
+            <div className="hecate-portal-grid">
+              <article className="hecate-portal hecate-portal--crossroads">
+                <span className="hecate-portal-symbol" aria-hidden="true">☽</span>
+                <strong>Crossroads</strong>
+                <small>Choice · boundaries · becoming</small>
+              </article>
+              <article className="hecate-portal hecate-portal--keys">
+                <span className="hecate-portal-symbol" aria-hidden="true">⚿</span>
+                <strong>Keys &amp; Torches</strong>
+                <small>Symbols · history · devotion</small>
+              </article>
+              <article className="hecate-portal hecate-portal--hearth">
+                <span className="hecate-portal-symbol" aria-hidden="true">✦</span>
+                <strong>The Hearth</strong>
+                <small>Care · learning · community</small>
+              </article>
+            </div>
+          </section>
+        ) : null}
 
         {data.featured ? (
           <section className="artisan-founder">
@@ -278,6 +430,17 @@ function FeaturePage({ data, navigate }) {
             </article>
           ))}
         </section>
+
+        {data.pageKey === 'hecate' ? (
+          <section className="hecate-ritual-callout" aria-label="Hecate devotional invitation">
+            <span className="hecate-callout-mark" aria-hidden="true">☽ ✦ ☾</span>
+            <div>
+              <p className="hecate-band-kicker">Carry the flame with care</p>
+              <h2>Let the next honest step be enough.</h2>
+              <p>Use this hearth for reflection and learning, not certainty. Make room for questions, lived experience, and the quiet wisdom that arrives at the edge of a choice.</p>
+            </div>
+          </section>
+        ) : null}
 
         <p className="circle-feature-note">{data.note}</p>
       </div>
@@ -378,6 +541,19 @@ function MoonWorkPage({ navigate }) {
         .moonwork-guide-practice { position:relative; z-index:1; display:flex; align-items:flex-start; gap:13px; margin:18px 0 0; padding:15px 17px; border-left:2px solid #c98beb; border-radius:0 13px 13px 0; background:rgba(180,105,228,.1); }
         .moonwork-guide-practice strong { flex:0 0 auto; color:#efc879; font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
         .moonwork-guide-practice p { margin:0; color:#eadced; line-height:1.6; }
+        .moonwork-ritual-rail { position:relative; overflow:hidden; margin:14px 0 18px; padding:24px; border:1px solid rgba(225,181,110,.42); border-radius:23px; background:linear-gradient(90deg,rgba(5,8,18,.96),rgba(19,7,31,.72),rgba(5,3,13,.94)),url('/assets/sanctuary-cinematic.png') center 54%/cover no-repeat; box-shadow:0 24px 62px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,239,197,.1); }
+        .moonwork-ritual-rail::before { content:""; position:absolute; inset:12px; border:1px solid rgba(196,128,235,.28); border-radius:17px; pointer-events:none; }
+        .moonwork-ritual-heading { position:relative; z-index:1; display:flex; align-items:flex-end; justify-content:space-between; gap:18px; }
+        .moonwork-ritual-heading p { margin:0 0 7px!important; color:#efc879!important; font-size:10px!important; letter-spacing:.18em; text-transform:uppercase; }
+        .moonwork-ritual-heading h2 { margin:0; color:#fff3df; font:400 clamp(27px,4vw,38px)/1.08 Georgia,serif; }
+        .moonwork-ritual-heading span { color:#d7c3df; font-size:12px; text-align:right; }
+        .moonwork-ritual-grid { position:relative; z-index:1; display:grid; grid-template-columns:repeat(8,1fr); gap:8px; margin-top:22px; }
+        .moonwork-ritual-door { min-height:112px; display:flex; flex-direction:column; justify-content:space-between; padding:12px 10px; border:1px solid rgba(235,225,241,.17); border-radius:16px 16px 11px 11px; background:linear-gradient(180deg,rgba(8,3,16,.3),rgba(8,3,16,.86)); transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
+        .moonwork-ritual-door:hover { transform:translateY(-3px); border-color:rgba(242,206,142,.76); box-shadow:0 0 22px rgba(189,120,239,.24); }
+        .moonwork-ritual-door.is-current { border-color:#efc879; background:linear-gradient(180deg,rgba(113,48,157,.42),rgba(8,3,16,.9)); box-shadow:0 0 0 2px rgba(189,120,239,.16),0 0 28px rgba(189,120,239,.3); }
+        .moonwork-ritual-door-symbol { color:#f0c7ff; font-size:23px; text-shadow:0 0 16px rgba(189,120,239,.65); }
+        .moonwork-ritual-door strong { color:#fff1df; font:400 14px/1.15 Georgia,serif; }
+        .moonwork-ritual-door small { color:#cdbbd3; font-size:10px; line-height:1.3; }
         .moonwork-art-band { position:relative; min-height:280px; display:flex; align-items:flex-end; overflow:hidden; margin:18px 0 14px; border:1px solid rgba(236,191,113,.52); border-radius:25px; background:linear-gradient(90deg,rgba(3,7,16,.96) 0%,rgba(5,9,22,.62) 42%,rgba(8,5,18,.28) 72%,rgba(8,4,14,.78) 100%),url('/assets/sanctuary-cinematic.png') center 21%/cover no-repeat; box-shadow:0 24px 70px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,239,197,.14); }
         .moonwork-art-band::before { content:""; position:absolute; inset:13px; border:1px solid rgba(244,204,132,.38); border-radius:18px; pointer-events:none; }
         .moonwork-art-band::after { content:"✦"; position:absolute; top:20px; right:28px; color:#f2c77b; font-size:18px; text-shadow:0 0 16px rgba(241,190,109,.8); }
@@ -419,7 +595,8 @@ function MoonWorkPage({ navigate }) {
         .moonwork-entry p { margin-top:8px; white-space:pre-wrap; }
         .moonwork-empty { margin-top:15px; padding:18px; border:1px dashed rgba(235,225,241,.2); border-radius:14px; color:#a995b0; text-align:center; }
         .moonwork-note { margin:20px auto 46px; padding:18px 20px; border-top:1px solid rgba(235,225,241,.13); color:#ad9ab5; font:italic 14px/1.6 Georgia,serif; text-align:center; }
-        @media (max-width:720px) { .moonwork-hero { margin-top:34px; padding:38px 18px 32px; } .moonwork-art-band { min-height:260px; } .moonwork-art-copy { padding:29px 24px 24px; } .moonwork-art-grid,.moonwork-layout { grid-template-columns:1fr; } .moonwork-guide-grid { grid-template-columns:repeat(2,1fr); } .moonwork-guide-practice { display:block; } .moonwork-guide-practice strong { display:block; margin-bottom:7px; } .moonwork-hero p { font-size:15px; } }
+        @media (max-width:900px) { .moonwork-ritual-grid { grid-template-columns:repeat(4,1fr); } }
+        @media (max-width:720px) { .moonwork-hero { margin-top:34px; padding:38px 18px 32px; } .moonwork-art-band { min-height:260px; } .moonwork-art-copy { padding:29px 24px 24px; } .moonwork-art-grid,.moonwork-layout { grid-template-columns:1fr; } .moonwork-guide-grid { grid-template-columns:repeat(2,1fr); } .moonwork-guide-practice { display:block; } .moonwork-guide-practice strong { display:block; margin-bottom:7px; } .moonwork-ritual-rail { padding:22px 16px; } .moonwork-ritual-heading { display:block; } .moonwork-ritual-heading span { display:block; margin-top:8px; text-align:left; } .moonwork-ritual-grid { grid-template-columns:repeat(2,1fr); } .moonwork-hero p { font-size:15px; } }
       `}</style>
 
       <div className="circle-feature-shell">
@@ -466,6 +643,25 @@ function MoonWorkPage({ navigate }) {
           <div className="moonwork-guide-practice">
             <strong>A gentle practice</strong>
             <p>{phase.practice}</p>
+          </div>
+        </section>
+
+        <section className="moonwork-ritual-rail" aria-labelledby="moonwork-ritual-rail-title">
+          <div className="moonwork-ritual-heading">
+            <div>
+              <p>The lunar path</p>
+              <h2 id="moonwork-ritual-rail-title">Eight doors, one returning rhythm.</h2>
+            </div>
+            <span>Each phase offers a different kind of work.</span>
+          </div>
+          <div className="moonwork-ritual-grid">
+            {PHASES.map((item) => (
+              <article className={`moonwork-ritual-door ${phase.key === item.key ? 'is-current' : ''}`} key={item.key}>
+                <span className="moonwork-ritual-door-symbol" aria-hidden="true">{item.symbol}</span>
+                <strong>{item.name}</strong>
+                <small>{item.goodFor[0]}</small>
+              </article>
+            ))}
           </div>
         </section>
 
