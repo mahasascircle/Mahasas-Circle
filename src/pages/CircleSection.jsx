@@ -285,6 +285,8 @@ function FeaturePage({ data, navigate }) {
   );
 }
 
+const lunarPhaseOrder = ['new', 'waxing-crescent', 'first-quarter', 'waxing-gibbous', 'full', 'waning-gibbous', 'last-quarter', 'waning-crescent'];
+
 function MoonWorkPage({ navigate }) {
   const [now, setNow] = useState(() => new Date());
   const [entry, setEntry] = useState('');
@@ -350,9 +352,22 @@ function MoonWorkPage({ navigate }) {
         .moonwork-meta { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin:26px auto 0; }
         .moonwork-meta span { min-width:145px; padding:12px 15px; border:1px solid rgba(235,225,241,.14); border-radius:14px; background:rgba(255,255,255,.025); color:#ad9ab5; font-size:11px; text-transform:uppercase; letter-spacing:.09em; }
         .moonwork-meta strong { display:block; margin-bottom:5px; color:#f7f1f8; font:400 20px Georgia,serif; letter-spacing:0; text-transform:none; }
+        .moonwork-cycle { width:min(560px,100%); margin:25px auto 0; }
+        .moonwork-cycle-track { position:relative; padding:0 5px; }
+        .moonwork-cycle-line { position:absolute; top:5px; left:5px; right:5px; height:2px; overflow:hidden; border-radius:999px; background:rgba(235,225,241,.18); }
+        .moonwork-cycle-line span { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#8e63ba,#ecd9ff); box-shadow:0 0 12px rgba(216,200,239,.62); }
+        .moonwork-cycle-dots { position:relative; z-index:1; display:grid; grid-template-columns:repeat(8,1fr); align-items:center; }
+        .moonwork-cycle-dot { width:10px; height:10px; justify-self:center; border:1px solid rgba(235,225,241,.48); border-radius:50%; background:#191024; box-shadow:0 0 0 3px rgba(8,3,14,.85); }
+        .moonwork-cycle-dot.active { width:14px; height:14px; border-color:#f4eaff; background:#e8d7fb; box-shadow:0 0 0 4px rgba(190,170,235,.2),0 0 16px rgba(216,200,239,.8); }
+        .moonwork-cycle-caption { display:flex; justify-content:space-between; gap:12px; margin-top:10px; color:#a995b0; font-size:11px; letter-spacing:.05em; text-transform:uppercase; }
+        .moonwork-cycle-caption strong { color:#d9c3eb; font-weight:500; text-transform:none; letter-spacing:0; }
         .moonwork-invitation { color:#e6d4f1!important; font:italic 17px/1.6 Georgia,serif!important; }
         .moonwork-layout { display:grid; grid-template-columns:1fr 1.25fr; gap:14px; margin:14px 0; }
-        .moonwork-card { border:1px solid rgba(235,225,241,.15); border-radius:20px; padding:24px; background:linear-gradient(145deg,rgba(18,9,25,.91),rgba(6,3,10,.86)); box-shadow:0 20px 50px rgba(0,0,0,.22); }
+        .moonwork-card { position:relative; overflow:hidden; border:1px solid rgba(235,225,241,.15); border-radius:20px; padding:24px; background:linear-gradient(145deg,rgba(18,9,25,.91),rgba(6,3,10,.86)); box-shadow:0 20px 50px rgba(0,0,0,.22); }
+        .moonwork-card::before { content:""; position:absolute; top:0; left:18%; right:18%; height:1px; background:linear-gradient(90deg,transparent,rgba(216,200,239,.62),transparent); }
+        .moonwork-card::after { content:""; position:absolute; top:-80px; right:-70px; width:180px; height:180px; border-radius:50%; background:rgba(160,112,208,.11); filter:blur(28px); pointer-events:none; }
+        .moonwork-card-kicker { position:relative; z-index:1; display:flex; align-items:center; gap:8px; margin:0 0 12px!important; color:#c8a7dd!important; font-size:11px!important; letter-spacing:.14em; text-transform:uppercase; }
+        .moonwork-card-kicker span { color:#e4c9f7; font-size:16px; }
         .moonwork-card h2 { margin:0 0 9px; color:#fff8ff; font:400 25px Georgia,serif; }
         .moonwork-card p { margin:0; color:#cbbdce; line-height:1.65; }
         .moonwork-form { display:grid; gap:9px; }
@@ -388,17 +403,28 @@ function MoonWorkPage({ navigate }) {
             <span><strong>{phase.illumination}%</strong>illumination</span>
             <span><strong>Day {phase.cycleDay}</strong>of the lunar cycle</span>
           </div>
+          <div className="moonwork-cycle" aria-label={`Lunar cycle progress, day ${phase.cycleDay} of 29`}>
+            <div className="moonwork-cycle-track">
+              <div className="moonwork-cycle-line"><span style={{width:`${Math.min(100, Math.max(0, (phase.age / 29.530588853) * 100))}%`}} /></div>
+              <div className="moonwork-cycle-dots">
+                {lunarPhaseOrder.map((key) => <span key={key} className={`moonwork-cycle-dot ${phase.key === key ? 'active' : ''}`} aria-hidden="true" />)}
+              </div>
+            </div>
+            <div className="moonwork-cycle-caption"><span>New moon</span><strong>{Math.round(phase.age)} days into this cycle</strong><span>Full moon</span></div>
+          </div>
           <p className="moonwork-invitation">{phase.invitation}</p>
         </section>
 
         <section className="moonwork-layout">
           <article className="moonwork-card">
+            <p className="moonwork-card-kicker"><span aria-hidden="true">☾</span> A quiet threshold</p>
             <h2>Tonight’s Moon</h2>
             <p>The phase is calculated from today’s date in your browser. It updates as the cycle moves, without sending your activity anywhere.</p>
             <p style={{marginTop:'14px',color:'#e6d4f1'}}>The next new moon arrives in about {Math.max(1, Math.round(phase.daysUntilNew))} days.</p>
           </article>
 
           <form className="moonwork-card moonwork-form" onSubmit={saveEntry}>
+            <p className="moonwork-card-kicker"><span aria-hidden="true">✦</span> Your private practice</p>
             <h2>Leave a moon note.</h2>
             <label htmlFor="moonwork-entry">What are you noticing, calling in, or releasing?</label>
             <textarea id="moonwork-entry" maxLength={500} value={entry} onChange={(event) => setEntry(event.target.value)} placeholder="A few honest words are enough..." />
@@ -410,6 +436,7 @@ function MoonWorkPage({ navigate }) {
         </section>
 
         <section className="moonwork-card">
+          <p className="moonwork-card-kicker"><span aria-hidden="true">◌</span> Return and notice</p>
           <h2>Your cycle archive</h2>
           <p>Private notes recorded across the lunar cycle.</p>
           {entries.length ? (
