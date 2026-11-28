@@ -365,6 +365,24 @@ function MoonWorkPage({ navigate }) {
         .moonwork-cycle-caption { display:flex; justify-content:space-between; gap:12px; margin-top:10px; color:#a995b0; font-size:11px; letter-spacing:.05em; text-transform:uppercase; }
         .moonwork-cycle-caption strong { color:#d9c3eb; font-weight:500; text-transform:none; letter-spacing:0; }
         .moonwork-invitation { color:#e6d4f1!important; font:italic 17px/1.6 Georgia,serif!important; }
+        .moonwork-art-band { position:relative; min-height:280px; display:flex; align-items:flex-end; overflow:hidden; margin:18px 0 14px; border:1px solid rgba(236,191,113,.52); border-radius:25px; background:linear-gradient(90deg,rgba(3,7,16,.96) 0%,rgba(5,9,22,.62) 42%,rgba(8,5,18,.28) 72%,rgba(8,4,14,.78) 100%),url('/assets/sanctuary-cinematic.png') center 21%/cover no-repeat; box-shadow:0 24px 70px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,239,197,.14); }
+        .moonwork-art-band::before { content:""; position:absolute; inset:13px; border:1px solid rgba(244,204,132,.38); border-radius:18px; pointer-events:none; }
+        .moonwork-art-band::after { content:"✦"; position:absolute; top:20px; right:28px; color:#f2c77b; font-size:18px; text-shadow:0 0 16px rgba(241,190,109,.8); }
+        .moonwork-art-copy { position:relative; z-index:1; max-width:450px; padding:34px 34px 30px; text-shadow:0 2px 18px rgba(0,0,0,.9); }
+        .moonwork-art-copy .moonwork-art-kicker { margin:0 0 10px; color:#f0c77f; font-size:11px; letter-spacing:.18em; text-transform:uppercase; }
+        .moonwork-art-copy h2 { margin:0; color:#fff2d8; font:400 clamp(29px,4vw,44px)/1.05 Georgia,serif; }
+        .moonwork-art-copy p:last-child { margin:14px 0 0; color:#e5d6dc; font-size:15px; line-height:1.65; }
+        .moonwork-art-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:14px 0; }
+        .moonwork-art-tile { position:relative; min-height:154px; overflow:hidden; display:flex; align-items:flex-end; border:1px solid rgba(235,225,241,.2); border-radius:20px; background-color:#0a0b1b; background-repeat:no-repeat; background-size:cover; box-shadow:0 18px 45px rgba(0,0,0,.26); }
+        .moonwork-art-tile::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(6,5,18,.08),rgba(5,4,13,.88) 86%); }
+        .moonwork-art-tile::after { content:""; position:absolute; inset:10px; border:1px solid rgba(242,197,122,.22); border-radius:14px; pointer-events:none; }
+        .moonwork-art-tile--moon { background-image:url('/assets/landing-sanctuary.png'); background-position:center 28%; }
+        .moonwork-art-tile--hearth { background-image:url('/assets/sanctuary-cinematic.png'); background-position:center 57%; }
+        .moonwork-art-tile--gathering { background-image:url('/assets/sanctuary-cinematic.png'); background-position:center 76%; }
+        .moonwork-art-label { position:relative; z-index:1; display:grid; gap:5px; padding:19px 20px; }
+        .moonwork-art-label span { color:#efc879; font-size:10px; letter-spacing:.14em; text-transform:uppercase; }
+        .moonwork-art-label strong { color:#fff4df; font:400 22px Georgia,serif; }
+        .moonwork-art-label small { color:#d9cbd5; font-size:12px; }
         .moonwork-layout { display:grid; grid-template-columns:1fr 1.25fr; gap:14px; margin:14px 0; }
         .moonwork-card { position:relative; overflow:hidden; border:1px solid rgba(235,225,241,.18); border-radius:20px; padding:24px; background:linear-gradient(145deg,rgba(8,17,29,.92),rgba(24,8,38,.9)); box-shadow:0 20px 50px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,231,189,.05); }
         .moonwork-card::before { content:""; position:absolute; top:0; left:18%; right:18%; height:1px; background:linear-gradient(90deg,transparent,rgba(239,193,112,.72),rgba(191,119,231,.58),transparent); }
@@ -388,7 +406,7 @@ function MoonWorkPage({ navigate }) {
         .moonwork-entry p { margin-top:8px; white-space:pre-wrap; }
         .moonwork-empty { margin-top:15px; padding:18px; border:1px dashed rgba(235,225,241,.2); border-radius:14px; color:#a995b0; text-align:center; }
         .moonwork-note { margin:20px auto 46px; padding:18px 20px; border-top:1px solid rgba(235,225,241,.13); color:#ad9ab5; font:italic 14px/1.6 Georgia,serif; text-align:center; }
-        @media (max-width:720px) { .moonwork-hero { margin-top:34px; padding:38px 18px 32px; } .moonwork-layout { grid-template-columns:1fr; } .moonwork-hero p { font-size:15px; } }
+        @media (max-width:720px) { .moonwork-hero { margin-top:34px; padding:38px 18px 32px; } .moonwork-art-band { min-height:260px; } .moonwork-art-copy { padding:29px 24px 24px; } .moonwork-art-grid,.moonwork-layout { grid-template-columns:1fr; } .moonwork-hero p { font-size:15px; } }
       `}</style>
 
       <div className="circle-feature-shell">
@@ -416,6 +434,26 @@ function MoonWorkPage({ navigate }) {
             <div className="moonwork-cycle-caption"><span>New moon</span><strong>{Math.round(phase.age)} days into this cycle</strong><span>Full moon</span></div>
           </div>
           <p className="moonwork-invitation">{phase.invitation}</p>
+        </section>
+
+        <section className="moonwork-art-band" aria-label="Sanctuary artwork">
+          <div className="moonwork-art-copy">
+            <p className="moonwork-art-kicker">Within the Sanctuary</p>
+            <h2>There is always a moonlit door.</h2>
+            <p>Moon Work is one chamber inside Mahasa’s Circle—a quiet place to listen, reflect, and return to the path that is yours.</p>
+          </div>
+        </section>
+
+        <section className="moonwork-art-grid" aria-label="Moon Work pathways">
+          <article className="moonwork-art-tile moonwork-art-tile--moon">
+            <div className="moonwork-art-label"><span>Moon Work</span><strong>Reflect &amp; Release</strong><small>Follow the light inward.</small></div>
+          </article>
+          <article className="moonwork-art-tile moonwork-art-tile--hearth">
+            <div className="moonwork-art-label"><span>Hearth Light</span><strong>Tend the Flame</strong><small>Make room for what warms you.</small></div>
+          </article>
+          <article className="moonwork-art-tile moonwork-art-tile--gathering">
+            <div className="moonwork-art-label"><span>The Circle</span><strong>Carry It Together</strong><small>Every path has a place here.</small></div>
+          </article>
         </section>
 
         <section className="moonwork-layout">
