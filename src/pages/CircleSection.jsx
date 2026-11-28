@@ -327,8 +327,24 @@ function MoonWorkPage({ navigate }) {
     <main className="circle-feature-page moon-work-page">
       <style>{`
         .moon-work-page { --feature-accent:#d8c8ef; --feature-glow:rgba(190,170,235,.34); }
-        .moonwork-hero { margin:54px auto 20px; padding:46px 24px 38px; text-align:center; border:1px solid rgba(216,200,239,.36); border-radius:28px; background:radial-gradient(circle at 50% 0,rgba(190,170,235,.18),transparent 34%),linear-gradient(145deg,rgba(18,9,25,.94),rgba(5,2,8,.86)); box-shadow:0 35px 90px rgba(0,0,0,.44); }
-        .moonwork-symbol { width:118px; height:118px; margin:0 auto 18px; display:grid; place-items:center; border:1px solid rgba(216,200,239,.7); border-radius:50%; color:#e7dcf5; font:62px/1 Georgia,serif; background:radial-gradient(circle,rgba(190,170,235,.3),rgba(5,2,8,.92) 70%); box-shadow:0 0 48px rgba(190,170,235,.3); }
+        .moonwork-hero { position:relative; isolation:isolate; overflow:hidden; margin:54px auto 20px; padding:46px 24px 38px; text-align:center; border:1px solid rgba(216,200,239,.36); border-radius:28px; background:radial-gradient(circle at 50% 8%,rgba(205,185,255,.2),transparent 25%),radial-gradient(circle at 50% 100%,rgba(94,57,139,.2),transparent 52%),linear-gradient(145deg,rgba(18,9,25,.96),rgba(5,2,8,.9)); box-shadow:0 35px 90px rgba(0,0,0,.44),inset 0 1px 0 rgba(255,255,255,.06); }
+        .moonwork-hero::before { content:""; position:absolute; inset:0; z-index:-2; opacity:.72; background-image:radial-gradient(circle at 8% 24%,rgba(255,255,255,.82) 0 1px,transparent 1.8px),radial-gradient(circle at 85% 18%,rgba(226,211,255,.7) 0 1px,transparent 1.7px),radial-gradient(circle at 76% 72%,rgba(255,255,255,.52) 0 1px,transparent 1.8px),radial-gradient(circle at 23% 78%,rgba(207,183,255,.5) 0 1px,transparent 1.8px); background-size:190px 190px,260px 260px,320px 320px,230px 230px; animation:moonworkStarDrift 28s linear infinite; }
+        .moonwork-hero::after { content:""; position:absolute; z-index:-1; left:50%; top:30px; width:360px; height:190px; transform:translateX(-50%); border-radius:50%; background:radial-gradient(ellipse,rgba(214,195,255,.16),rgba(158,116,221,.07) 42%,transparent 72%); filter:blur(18px); pointer-events:none; }
+        .moonwork-sky { position:relative; width:190px; height:164px; margin:0 auto 4px; display:grid; place-items:center; }
+        .moonwork-sky::before { content:""; position:absolute; inset:14px 0; border:1px solid rgba(216,200,239,.23); border-radius:50%; transform:rotate(-16deg) scaleY(.43); box-shadow:0 0 30px rgba(190,170,235,.18); }
+        .moonwork-sky::after { content:""; position:absolute; width:140px; height:140px; border-radius:50%; background:rgba(190,170,235,.17); filter:blur(30px); }
+        .moonwork-symbol { position:relative; z-index:2; width:118px; height:118px; margin:0 auto 18px; overflow:hidden; display:grid; place-items:center; border:1px solid rgba(239,233,250,.85); border-radius:50%; background:radial-gradient(circle at 34% 27%,#fffdfc 0%,#ece8f2 23%,#c7c0d0 52%,#93889c 76%,#51465d 100%); box-shadow:0 0 20px rgba(238,228,255,.42),0 0 58px rgba(190,170,235,.34),inset -10px -13px 20px rgba(40,29,52,.2); }
+        .moonwork-symbol::before { content:""; position:absolute; inset:0; border-radius:50%; opacity:.66; mix-blend-mode:multiply; background:radial-gradient(circle at 25% 32%,rgba(80,68,93,.5) 0 4%,transparent 4.8%),radial-gradient(circle at 31% 61%,rgba(92,79,104,.45) 0 7%,rgba(82,69,95,.14) 7.8% 11%,transparent 11.8%),radial-gradient(circle at 60% 24%,rgba(91,78,103,.42) 0 5%,rgba(76,62,89,.12) 5.8% 9%,transparent 9.8%),radial-gradient(circle at 70% 67%,rgba(77,63,90,.46) 0 8%,rgba(76,61,88,.12) 8.8% 12%,transparent 12.8%),radial-gradient(circle at 77% 40%,rgba(99,87,111,.38) 0 4%,transparent 4.8%),radial-gradient(circle at 48% 53%,rgba(79,66,92,.34) 0 5%,transparent 5.8%),radial-gradient(circle at 50% 84%,rgba(76,62,87,.3) 0 3%,transparent 3.8%); }
+        .moonwork-symbol::after { content:""; position:absolute; inset:-1px; border-radius:50%; background:#0a0610; opacity:.86; box-shadow:inset 11px 0 20px rgba(0,0,0,.25); transition:transform .6s ease,opacity .6s ease; }
+        .moon-phase-new::after { transform:translateX(0); }
+        .moon-phase-waxing-crescent::after { transform:translateX(-14%); }
+        .moon-phase-first-quarter::after { transform:translateX(-50%); }
+        .moon-phase-waxing-gibbous::after { transform:translateX(-84%); }
+        .moon-phase-full::after { opacity:0; transform:translateX(100%); }
+        .moon-phase-waning-gibbous::after { transform:translateX(84%); }
+        .moon-phase-last-quarter::after { transform:translateX(50%); }
+        .moon-phase-waning-crescent::after { transform:translateX(14%); }
+        @keyframes moonworkStarDrift { from { transform:translate3d(0,0,0); } to { transform:translate3d(-16px,10px,0); } }
         .moonwork-hero h1 { margin:0; font:400 clamp(46px,8vw,78px)/1 Georgia,serif; letter-spacing:-.02em; }
         .moonwork-hero p { max-width:700px; margin:18px auto 0; color:#d9cddd; font-size:17px; line-height:1.7; }
         .moonwork-meta { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin:26px auto 0; }
@@ -362,7 +378,9 @@ function MoonWorkPage({ navigate }) {
 
         <section className="moonwork-hero">
           <p className="circle-feature-eyebrow">Live Lunar Practice</p>
-          <div className="moonwork-symbol" aria-hidden="true">{phase.symbol}</div>
+          <div className="moonwork-sky">
+            <div className={`moonwork-symbol moon-phase-${phase.key}`} role="img" aria-label={`${phase.name} moon`} />
+          </div>
           <h1>Moon Work</h1>
           <p>Follow the living rhythm of the moon, keep a private record of what you are tending, and return to your own cycles with compassion.</p>
           <div className="moonwork-meta" aria-label="Current lunar information">
