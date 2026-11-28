@@ -212,21 +212,17 @@ function FeaturePage({ data, navigate }) {
           justify-content:flex-end;
           text-align:left;
           padding:44px;
-          border-color:rgba(225,181,110,.52);
+          border:0;
+          border-radius:24px;
           background:
             linear-gradient(90deg,rgba(7,2,12,.96) 0%,rgba(8,3,15,.78) 42%,rgba(8,3,15,.25) 100%),
             url('/assets/sanctuary-cinematic.png') center 51%/cover no-repeat;
-          box-shadow:0 35px 90px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,239,197,.13);
+          box-shadow:0 35px 90px rgba(0,0,0,.52);
           text-shadow:0 2px 20px rgba(0,0,0,.8);
         }
 
         .circle-feature-hero--hecate::before {
-          content:"";
-          position:absolute;
-          inset:13px;
-          border:1px solid rgba(244,204,132,.38);
-          border-radius:18px;
-          pointer-events:none;
+          display:none;
         }
 
         .circle-feature-hero--hecate .circle-feature-symbol {
