@@ -365,6 +365,19 @@ function MoonWorkPage({ navigate }) {
         .moonwork-cycle-caption { display:flex; justify-content:space-between; gap:12px; margin-top:10px; color:#a995b0; font-size:11px; letter-spacing:.05em; text-transform:uppercase; }
         .moonwork-cycle-caption strong { color:#d9c3eb; font-weight:500; text-transform:none; letter-spacing:0; }
         .moonwork-invitation { color:#e6d4f1!important; font:italic 17px/1.6 Georgia,serif!important; }
+        .moonwork-phase-guide { position:relative; overflow:hidden; margin:14px 0; padding:25px; border:1px solid rgba(201,157,249,.3); border-radius:22px; background:linear-gradient(135deg,rgba(38,18,54,.88),rgba(8,12,27,.86)); box-shadow:0 20px 55px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,238,202,.08); }
+        .moonwork-phase-guide::before { content:""; position:absolute; top:-90px; right:-70px; width:230px; height:230px; border-radius:50%; background:radial-gradient(circle,rgba(183,108,231,.2),transparent 68%); filter:blur(8px); pointer-events:none; }
+        .moonwork-guide-heading { position:relative; z-index:1; max-width:700px; }
+        .moonwork-guide-kicker { margin:0 0 9px!important; color:#efc879!important; font-size:10px!important; letter-spacing:.18em; text-transform:uppercase; }
+        .moonwork-guide-heading h2 { margin:0; color:#fff4df; font:400 clamp(26px,4vw,38px)/1.1 Georgia,serif; }
+        .moonwork-guide-heading p:last-child { margin:10px 0 0; color:#d9cddd; line-height:1.65; }
+        .moonwork-guide-grid { position:relative; z-index:1; display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:20px; }
+        .moonwork-guide-item { min-height:92px; padding:15px 14px; border:1px solid rgba(235,225,241,.15); border-radius:15px; background:rgba(4,3,12,.34); }
+        .moonwork-guide-item span { display:grid; place-items:center; width:25px; height:25px; margin-bottom:12px; border:1px solid rgba(240,200,124,.58); border-radius:50%; color:#f5d58e; font:12px Georgia,serif; }
+        .moonwork-guide-item strong { color:#fff2df; font:400 17px/1.2 Georgia,serif; }
+        .moonwork-guide-practice { position:relative; z-index:1; display:flex; align-items:flex-start; gap:13px; margin:18px 0 0; padding:15px 17px; border-left:2px solid #c98beb; border-radius:0 13px 13px 0; background:rgba(180,105,228,.1); }
+        .moonwork-guide-practice strong { flex:0 0 auto; color:#efc879; font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
+        .moonwork-guide-practice p { margin:0; color:#eadced; line-height:1.6; }
         .moonwork-art-band { position:relative; min-height:280px; display:flex; align-items:flex-end; overflow:hidden; margin:18px 0 14px; border:1px solid rgba(236,191,113,.52); border-radius:25px; background:linear-gradient(90deg,rgba(3,7,16,.96) 0%,rgba(5,9,22,.62) 42%,rgba(8,5,18,.28) 72%,rgba(8,4,14,.78) 100%),url('/assets/sanctuary-cinematic.png') center 21%/cover no-repeat; box-shadow:0 24px 70px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,239,197,.14); }
         .moonwork-art-band::before { content:""; position:absolute; inset:13px; border:1px solid rgba(244,204,132,.38); border-radius:18px; pointer-events:none; }
         .moonwork-art-band::after { content:"✦"; position:absolute; top:20px; right:28px; color:#f2c77b; font-size:18px; text-shadow:0 0 16px rgba(241,190,109,.8); }
@@ -406,7 +419,7 @@ function MoonWorkPage({ navigate }) {
         .moonwork-entry p { margin-top:8px; white-space:pre-wrap; }
         .moonwork-empty { margin-top:15px; padding:18px; border:1px dashed rgba(235,225,241,.2); border-radius:14px; color:#a995b0; text-align:center; }
         .moonwork-note { margin:20px auto 46px; padding:18px 20px; border-top:1px solid rgba(235,225,241,.13); color:#ad9ab5; font:italic 14px/1.6 Georgia,serif; text-align:center; }
-        @media (max-width:720px) { .moonwork-hero { margin-top:34px; padding:38px 18px 32px; } .moonwork-art-band { min-height:260px; } .moonwork-art-copy { padding:29px 24px 24px; } .moonwork-art-grid,.moonwork-layout { grid-template-columns:1fr; } .moonwork-hero p { font-size:15px; } }
+        @media (max-width:720px) { .moonwork-hero { margin-top:34px; padding:38px 18px 32px; } .moonwork-art-band { min-height:260px; } .moonwork-art-copy { padding:29px 24px 24px; } .moonwork-art-grid,.moonwork-layout { grid-template-columns:1fr; } .moonwork-guide-grid { grid-template-columns:repeat(2,1fr); } .moonwork-guide-practice { display:block; } .moonwork-guide-practice strong { display:block; margin-bottom:7px; } .moonwork-hero p { font-size:15px; } }
       `}</style>
 
       <div className="circle-feature-shell">
@@ -434,6 +447,26 @@ function MoonWorkPage({ navigate }) {
             <div className="moonwork-cycle-caption"><span>New moon</span><strong>{Math.round(phase.age)} days into this cycle</strong><span>Full moon</span></div>
           </div>
           <p className="moonwork-invitation">{phase.invitation}</p>
+        </section>
+
+        <section className="moonwork-phase-guide" aria-labelledby="moonwork-phase-guide-title">
+          <div className="moonwork-guide-heading">
+            <p className="moonwork-guide-kicker">Phase wisdom · {phase.name}</p>
+            <h2 id="moonwork-phase-guide-title">What this moon phase supports</h2>
+            <p>{phase.guidance}</p>
+          </div>
+          <div className="moonwork-guide-grid">
+            {phase.goodFor.map((item, index) => (
+              <article className="moonwork-guide-item" key={item}>
+                <span aria-hidden="true">{index + 1}</span>
+                <strong>{item}</strong>
+              </article>
+            ))}
+          </div>
+          <div className="moonwork-guide-practice">
+            <strong>A gentle practice</strong>
+            <p>{phase.practice}</p>
+          </div>
         </section>
 
         <section className="moonwork-art-band" aria-label="Sanctuary artwork">
