@@ -49,6 +49,7 @@ const featurePages = {
     ]
   },
   artisans: {
+    pageKey: 'artisans',
     eyebrow: 'Made by Hand • Made with Intention',
     title: 'Artisans Circle',
     symbol: '◇',
@@ -234,6 +235,68 @@ function FeaturePage({ data, navigate }) {
 
         .circle-feature-hero--hecate .circle-feature-description { max-width:660px; margin-left:0; }
 
+        .circle-feature-page--artisans {
+          background:
+            radial-gradient(circle at 50% 0, rgba(225,181,110,.2), transparent 30%),
+            radial-gradient(circle at 12% 72%, rgba(104,47,132,.22), transparent 28%),
+            linear-gradient(180deg,#0b0412 0%,#030105 78%);
+        }
+
+        .circle-feature-page--artisans::after {
+          content:"";
+          position:fixed;
+          inset:-4%;
+          z-index:0;
+          pointer-events:none;
+          opacity:.2;
+          background:
+            linear-gradient(180deg,rgba(5,1,10,.08),rgba(5,1,10,.9) 82%),
+            url('/assets/sanctuary-cinematic.png') center 36%/cover no-repeat;
+          filter:saturate(1.25) contrast(1.08);
+          transform:scale(1.04);
+        }
+
+        .circle-feature-page--artisans .circle-feature-shell { z-index:1; }
+
+        .circle-feature-hero--artisans {
+          min-height:430px;
+          display:flex;
+          flex-direction:column;
+          align-items:flex-start;
+          justify-content:flex-end;
+          text-align:left;
+          padding:44px;
+          border:0;
+          border-radius:24px;
+          background:
+            linear-gradient(90deg,rgba(7,2,12,.96) 0%,rgba(8,3,15,.78) 42%,rgba(8,3,15,.25) 100%),
+            url('/assets/sanctuary-cinematic.png') center 51%/cover no-repeat;
+          box-shadow:0 35px 90px rgba(0,0,0,.52);
+          text-shadow:0 2px 20px rgba(0,0,0,.8);
+        }
+
+        .circle-feature-hero--artisans::before {
+          display:none;
+        }
+
+        .circle-feature-hero--artisans .circle-feature-symbol {
+          margin:0 0 20px;
+          color:#f4cf8c;
+          background:radial-gradient(circle,rgba(225,181,110,.34),rgba(10,2,17,.9) 70%);
+          box-shadow:0 0 24px rgba(225,181,110,.3),0 0 65px rgba(132,53,176,.28);
+        }
+
+        .circle-feature-hero--artisans .circle-feature-description { max-width:660px; margin-left:0; }
+
+        .circle-feature-page--artisans .artisan-founder {
+          margin:18px 0;
+          padding:24px 0 20px;
+          border:0;
+          border-radius:0;
+          background:radial-gradient(circle at 85% 0,rgba(225,181,110,.18),transparent 34%);
+          box-shadow:none;
+        }
+
         .hecate-portal-band {
           position:relative;
           overflow:hidden;
@@ -355,6 +418,8 @@ function FeaturePage({ data, navigate }) {
           .circle-feature-hero { margin-top: 34px; padding: 38px 18px 32px; }
           .circle-feature-grid { grid-template-columns: 1fr; }
           .circle-feature-hero--hecate { min-height:390px; padding:32px 24px; }
+          .circle-feature-hero--artisans { min-height:390px; padding:32px 24px; }
+          .circle-feature-page--artisans .artisan-founder { padding:24px 0 18px; }
           .hecate-portal-band { padding:24px 18px; }
           .hecate-portal-grid { grid-template-columns:1fr; }
           .hecate-portal { min-height:112px; }
