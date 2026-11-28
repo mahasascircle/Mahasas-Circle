@@ -52,7 +52,7 @@ const featurePages = {
     pageKey: 'artisans',
     eyebrow: 'Made by Hand • Made with Intention',
     title: 'Artisans Circle',
-    symbol: '◇',
+    symbol: '☾',
     glow: 'rgba(225,181,110,.34)',
     accent: '#e1b56e',
     description: 'A curated home for makers, craftspeople, readers, artists, and small spiritual businesses whose work belongs inside the Circle.',
