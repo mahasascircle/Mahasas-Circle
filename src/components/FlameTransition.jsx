@@ -26,6 +26,9 @@ export default function FlameTransition({
   return (
     <div className="flame-transition flame-walkthrough-real" aria-live="polite">
       <div className="walkthrough-source real-source" aria-hidden="true"/>
+      <div className="real-flame-walker" aria-hidden="true">
+        <img src="/assets/flame-walker-violet.png" alt="" />
+      </div>
 
       <svg
         className="real-fire-svg"
