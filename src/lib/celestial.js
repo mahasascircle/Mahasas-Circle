@@ -2,7 +2,7 @@ const DAY_MS = 86400000;
 const SYNODIC_MONTH = 29.530588853;
 const KNOWN_NEW_MOON = Date.UTC(2000, 0, 6, 18, 14);
 
-const PHASES = [
+export const PHASES = [
   {
     key: 'new', name: 'New Moon', symbol: '●',
     invitation: 'Begin quietly. Name what you are ready to call toward you.',
