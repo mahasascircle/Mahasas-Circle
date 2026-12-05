@@ -10,7 +10,7 @@
 
 ## Sprint 2 — The Living Sanctuary
 - Dynamic time-of-day atmosphere
-- Live lunar phase
+- Live lunar phase ✅
 - Working destinations
 - Personal Torch presence
 - Growing constellation sky
